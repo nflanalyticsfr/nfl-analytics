@@ -58,7 +58,8 @@ def fetch_games():
          low_memory=False
     )
 
-df = df[df["season"].isin(SEASONS)]    df = _select(df, COLONNES_GAMES, "games")
+    df = df[df["season"].isin(SEASONS)]   
+    df = _select(df, COLONNES_GAMES, "games")
     df.to_parquet(OUTPUT_DIR / "games.parquet", index=False)
     print(f"  Sauvegardé : games.parquet ({len(df)} lignes)")
 
