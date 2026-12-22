@@ -53,8 +53,12 @@ def _select(df, colonnes, label):
 
 def fetch_games():
     print("Téléchargement games...")
-    df = nfl.import_schedules(SEASONS)
-    df = _select(df, COLONNES_GAMES, "games")
+    df = pd.read_csv(
+         "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+         low_memory=False
+    )
+
+df = df[df["season"].isin(SEASONS)]    df = _select(df, COLONNES_GAMES, "games")
     df.to_parquet(OUTPUT_DIR / "games.parquet", index=False)
     print(f"  Sauvegardé : games.parquet ({len(df)} lignes)")
 
